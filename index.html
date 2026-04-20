@@ -1,0 +1,159 @@
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { motion } from "framer-motion";
+
+export default function GalenosTours() {
+  const [language, setLanguage] = useState(null);
+
+  const content = {
+    en: {
+      title: "Galenos Tours",
+      subtitle: "One journey, a thousand stories to discover",
+      description:
+        "With over 18 years of experience, we create unforgettable travel experiences across the Caribbean, Europe, Canada, and cruises.",
+      book: "Book Now",
+      services: "Our Services",
+      about: "About Us",
+      contact: "Contact",
+      testimonials: "Testimonials",
+      blog: "Travel Tips",
+      search: "Search destinations...",
+    },
+    es: {
+      title: "Galenos Tours",
+      subtitle: "Un viaje, mil historias por descubrir",
+      description:
+        "Con más de 18 años de experiencia, creamos experiencias de viaje inolvidables en el Caribe, Europa, Canadá y cruceros.",
+      book: "Reservar",
+      services: "Servicios",
+      about: "Sobre Nosotros",
+      contact: "Contacto",
+      testimonials: "Testimonios",
+      blog: "Consejos de Viaje",
+      search: "Buscar destinos...",
+    },
+  };
+
+  if (!language) {
+    return (
+      <div className="h-screen flex flex-col items-center justify-center bg-gradient-to-br from-blue-400 to-green-300 text-white">
+        <h1 className="text-4xl font-bold mb-6">Galenos Tours</h1>
+        <p className="mb-4 text-lg">Choose your language / Elige tu idioma</p>
+        <div className="flex gap-4">
+          <Button onClick={() => setLanguage("en")}>English</Button>
+          <Button onClick={() => setLanguage("es")}>Español</Button>
+        </div>
+      </div>
+    );
+  }
+
+  const t = content[language];
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-teal-300 via-blue-200 to-yellow-100">
+      {/* HEADER */}
+      <header className="p-6 flex justify-between items-center">
+        <h1 className="text-2xl font-bold">{t.title}</h1>
+        <Button onClick={() => setLanguage(language === "en" ? "es" : "en")}>🌐</Button>
+      </header>
+
+      {/* HERO */}
+      <section className="text-center px-6 py-20">
+        <motion.h2
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="text-5xl font-extrabold mb-4"
+        >
+          {t.subtitle}
+        </motion.h2>
+        <p className="text-lg mb-6 max-w-2xl mx-auto">{t.description}</p>
+        <Button className="text-lg px-6 py-3">{t.book}</Button>
+      </section>
+
+      {/* SEARCH */}
+      <div className="px-6 mb-10 flex justify-center">
+        <Input className="max-w-md" placeholder={t.search} />
+      </div>
+
+      {/* SERVICES */}
+      <section className="px-6 pb-20">
+        <h2 className="text-3xl font-bold mb-6 text-center">{t.services}</h2>
+        <div className="grid md:grid-cols-3 gap-6">
+          {[
+            {
+              en: "All-Inclusive Packages",
+              es: "Paquetes Todo Incluido",
+            },
+            { en: "Flights & Hotels", es: "Vuelos y Hoteles" },
+            { en: "Visas & Travel Insurance", es: "Visas y Seguros" },
+            { en: "Cruises", es: "Cruceros" },
+            { en: "Pet Transport", es: "Traslado de Mascotas" },
+            { en: "Special Deals", es: "Ofertas Especiales" },
+          ].map((item, i) => (
+            <Card key={i} className="rounded-2xl shadow-lg">
+              <CardContent className="p-6">
+                <h3 className="text-xl font-semibold mb-2">
+                  {language === "en" ? item.en : item.es}
+                </h3>
+                <Button variant="outline">{t.book}</Button>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      {/* ABOUT */}
+      <section className="px-6 pb-20 text-center max-w-3xl mx-auto">
+        <h2 className="text-3xl font-bold mb-4">{t.about}</h2>
+        <p>
+          {language === "en"
+            ? "Founded by Yenny Gomez, Galenos Tours has over 18 years of experience helping executives, families, and solo travelers explore the world with confidence and style."
+            : "Fundada por Yenny Gomez, Galenos Tours cuenta con más de 18 años de experiencia ayudando a ejecutivos, familias y viajeros a explorar el mundo con confianza y estilo."}
+        </p>
+      </section>
+
+      {/* TESTIMONIALS */}
+      <section className="px-6 pb-20 text-center">
+        <h2 className="text-3xl font-bold mb-6">{t.testimonials}</h2>
+        <p>
+          {language === "en"
+            ? "Client video testimonials coming soon..."
+            : "Testimonios en video próximamente..."}
+        </p>
+      </section>
+
+      {/* BLOG */}
+      <section className="px-6 pb-20 text-center">
+        <h2 className="text-3xl font-bold mb-6">{t.blog}</h2>
+        <p>
+          {language === "en"
+            ? "Travel tips and guides will be shared here."
+            : "Consejos y guías de viaje se compartirán aquí."}
+        </p>
+      </section>
+
+      {/* CONTACT */}
+      <section className="px-6 pb-20 text-center">
+        <h2 className="text-3xl font-bold mb-6">{t.contact}</h2>
+        <p>Founder: Yenny Gomez</p>
+        <p>📞 0424-413-6839 | 1-647-274-0183</p>
+        <p>📧 Galenossupervisor@hotmail.com</p>
+        <p>📧 info@galenostours.com</p>
+        <p>📧 inforgalenostours@gmail.com</p>
+        <p>📸 Instagram: @galenostours</p>
+        <p>
+          {language === "en"
+            ? "Based in Canada"
+            : "Ubicados en Canadá"}
+        </p>
+      </section>
+
+      {/* FOOTER */}
+      <footer className="text-center p-6 text-sm text-gray-600">
+        © 2026 Galenos Tours
+      </footer>
+    </div>
+  );
+}
